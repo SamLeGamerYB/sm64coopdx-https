@@ -50,7 +50,7 @@ jobs:
             - name: Install dependencies
               run: |
                 sudo apt update
-                sudo apt install -y build-essential git python3 libglew-dev libsdl2-dev libz-dev libssl-dev pkg-config curl zip
+                sudo apt install -y build-essential git python3 libglew-dev libsdl2-dev libz-dev libcurl4-openssl-dev pkg-config zip
 
             - name: Build the game
               run: make -j$(nproc) HANDHELD=1
