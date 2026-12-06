@@ -110,6 +110,23 @@ void djui_panel_main_create(struct DjuiBase* caller) {
         djui_text_set_alignment(version, DJUI_HALIGN_CENTER, DJUI_VALIGN_BOTTOM);
     }
 
+    // Persistent free-software notice in the upper-left corner while loading.
+    if (!gGameInited) {
+        struct DjuiText *freeNotice = djui_text_create(
+            &panel->base,
+            "This application is free on Github\n"
+            "(SamLeGamerYB/SM64COOPDX-HTTPS).\n"
+            "If you purchased this program contact\n"
+            "samlegameroff@gmail.com and report the site."
+        );
+        djui_base_set_location_type(&freeNotice->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_location(&freeNotice->base, 12, 12);
+        djui_base_set_size_type(&freeNotice->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_size(&freeNotice->base, 1.0f, 80.0f);
+        djui_base_set_color(&freeNotice->base, 220, 220, 220, 204);
+        djui_text_set_alignment(freeNotice, DJUI_HALIGN_LEFT, DJUI_VALIGN_TOP);
+    }
+
     djui_panel_add(caller, panel, NULL);
     gInteractableOverridePad = true;
     gDjuiPanelMainCreated = true;
