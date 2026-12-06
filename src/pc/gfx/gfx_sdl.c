@@ -4,15 +4,18 @@
 #define FOR_WINDOWS 0
 #endif
 
-#include <SDL2/SDL.h>
-
 #if defined(_WIN32)
-// Expose the Windows 2000+ DPI-awareness API declaration in MinGW headers.
+// Set the target API level before SDL or Windows headers are included.
 #ifndef _WIN32_WINNT
 #define _WIN32_WINNT 0x0600
 #endif
+#ifndef WINVER
+#define WINVER 0x0600
+#endif
 #include <windows.h>
 #endif
+
+#include <SDL2/SDL.h>
 
 #if FOR_WINDOWS
 #define GLEW_STATIC
