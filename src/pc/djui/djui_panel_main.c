@@ -76,6 +76,19 @@ void djui_panel_main_create(struct DjuiBase* caller) {
         }
     }
 
+        struct DjuiText* freeNotice = djui_text_create(
+            &panel->base,
+            "This application is free on Github (SamLeGamerYB/SM64COOPDX-HTTPS),\n"
+            "if you purchased this program contact samlegameroff@gmail.com\n"
+            "and report the site."
+        );
+        djui_base_set_size_type(&freeNotice->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_size(&freeNotice->base, 1.0f, 80.0f);
+        djui_base_set_location_type(&freeNotice->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_location(&freeNotice->base, 12.0f, 12.0f);
+        djui_base_set_color(&freeNotice->base, 220, 220, 220, 204);
+        djui_text_set_alignment(freeNotice, DJUI_HALIGN_LEFT, DJUI_VALIGN_TOP);
+
     djui_panel_add(caller, panel, NULL);
     gInteractableOverridePad = true;
     gDjuiPanelMainCreated = true;
