@@ -7,6 +7,10 @@
 #include <SDL2/SDL.h>
 
 #if defined(_WIN32)
+// Expose the Windows 2000+ DPI-awareness API declaration in MinGW headers.
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0600
+#endif
 #include <windows.h>
 #endif
 
