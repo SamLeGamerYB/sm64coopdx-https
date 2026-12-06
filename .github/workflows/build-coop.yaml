@@ -18,13 +18,7 @@ jobs:
             - name: Install dependencies
               run: |
                 sudo apt update
-                sudo apt install -y build-essential git python3 libglew-dev libsdl2-dev libz-dev libssl-dev pkg-config curl zip
-
-            - name: Build static libcurl with WebSocket support
-              run: |
-                export CURL_PREFIX="$RUNNER_TEMP/libcurl"
-                export OPENSSL_PREFIX="/usr"
-                bash scripts/build-libcurl.sh
+                sudo apt install -y build-essential git python3 libglew-dev libsdl2-dev libz-dev libcurl4-openssl-dev pkg-config zip
 
             - name: Build the game
               run: make -j$(nproc)
@@ -57,12 +51,6 @@ jobs:
               run: |
                 sudo apt update
                 sudo apt install -y build-essential git python3 libglew-dev libsdl2-dev libz-dev libssl-dev pkg-config curl zip
-
-            - name: Build static libcurl with WebSocket support
-              run: |
-                export CURL_PREFIX="$RUNNER_TEMP/libcurl"
-                export OPENSSL_PREFIX="/usr"
-                bash scripts/build-libcurl.sh
 
             - name: Build the game
               run: make -j$(nproc) HANDHELD=1
@@ -103,11 +91,8 @@ jobs:
                     unzip
                     make
                     git
-                    mingw-w64-i686-gcc
                     mingw-w64-x86_64-gcc
-                    mingw-w64-i686-glew
                     mingw-w64-x86_64-glew
-                    mingw-w64-i686-SDL2
                     mingw-w64-x86_64-SDL2
                     python3
                     zip
@@ -141,7 +126,7 @@ jobs:
 
             - name: Install dependencies
               run: |
-                brew install make mingw-w64 pkg-config glfw3 coreutils openssl@3
+                brew install make mingw-w64 pkg-config coreutils
 
             - name: Compile glew
               run: |
@@ -160,13 +145,6 @@ jobs:
                 ./configure --prefix=/opt/homebrew CC="clang -arch arm64 -mmacosx-version-min=11"
                 make -j$(sysctl -n hw.ncpu)
                 make install
-
-            - name: Build static libcurl with WebSocket support
-              run: |
-                export MACOSX_DEPLOYMENT_TARGET=11
-                export CURL_PREFIX="$RUNNER_TEMP/libcurl"
-                export OPENSSL_PREFIX="$(brew --prefix openssl@3)"
-                bash scripts/build-libcurl.sh
 
             - name: Build the game
               run: |
@@ -203,7 +181,7 @@ jobs:
 
             - name: Install dependencies
               run: |
-                brew install make mingw-w64 gcc@9 pkg-config glfw3 coreutils openssl@3
+                brew install make mingw-w64 gcc@9 pkg-config coreutils
 
             - name: Compile glew
               run: |
@@ -222,13 +200,6 @@ jobs:
                 ./configure --prefix=/usr/local CC="clang -arch x86_64 -mmacosx-version-min=10.15"
                 make -j$(sysctl -n hw.ncpu)
                 make install
-
-            - name: Build static libcurl with WebSocket support
-              run: |
-                export MACOSX_DEPLOYMENT_TARGET=10.15
-                export CURL_PREFIX="$RUNNER_TEMP/libcurl"
-                export OPENSSL_PREFIX="$(brew --prefix openssl@3)"
-                bash scripts/build-libcurl.sh
 
             - name: Build the game
               run: |
